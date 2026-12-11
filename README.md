@@ -10,7 +10,7 @@ L'application est le fichier `index.html` et fonctionne entièrement dans le nav
 
 Deux possibilités :
 
-- En ligne, à l'adresse de la page GitHub Pages du dépôt (https://acavare.github.io/planitification-numerique/).
+- En ligne, à l'adresse de la page GitHub Pages du dépôt (https://acavare.github.io/planification-numerique/).
 - Hors ligne, en téléchargeant le fichier `index.html`, puis en l'ouvrant d'un double-clic ou par clic droit, « Ouvrir avec » : Google Chrome, Safari (version 17.5 ou plus récente), Firefox ou Edge.
 
 Les deux modèles peuvent se charger ensemble, avec le bouton « Ouvrir les STL » ou en glissant les deux fichiers dans la fenêtre. Ils sont attribués d'après leur nom (maxillaire, upper, sup… / mandibule, lower, inf…), sinon dans l'ordre, et le bouton ⇄ les inverse. Sous la barre du haut, chaque modèle a un réglage d'opacité et une corbeille pour le retirer.
