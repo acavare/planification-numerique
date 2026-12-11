@@ -1,6 +1,6 @@
 # Planification numérique : mise en occlusion de modèles dentaires numériques
 
-Application d'apprentissage de la manipulation et mise en occlusion de deux modèles dentaires numériques au format STL, en particulier dans le contexte de la planification numérique pré-chirurgicale : orientation des modèles, positionnement en classe I, recherche de l'intercuspidation sans interpénétration des maillages (mesh), simulation d'une expansion par coupe médiane sagittale, mesure des déplacements et de l'intensité des points de contact. Elle s'adresse à l'enseignement et à la recherche en orthodontie et en chirurgie maxillo-faciale.
+Occlusion STL est une application d'apprentissage de la manipulation et mise en occlusion de deux modèles dentaires numériques au format STL, en particulier dans le contexte de la planification numérique pré-chirurgicale : orientation des modèles, positionnement en classe I, recherche de l'intercuspidation sans interpénétration des maillages (mesh), simulation d'une expansion par coupe médiane sagittale, mesure des déplacements et de l'intensité des points de contact. Elle s'adresse à l'enseignement et à la recherche en orthodontie et en chirurgie maxillo-faciale.
 
 > **Outil pédagogique. Ceci n'est pas un dispositif médical** : il n'est destiné ni au diagnostic, ni à la planification d'un traitement, ni à la fabrication d'un dispositif pour un patient. Voir [Avertissement et mentions légales](#avertissement-et-mentions-légales).
 
