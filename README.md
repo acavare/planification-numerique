@@ -1,21 +1,19 @@
-# Occlusion STL : mise en occlusion de modèles dentaires numériques
+# Planification numérique : mise en occlusion de modèles dentaires numériques
 
-Application d'apprentissage pour manipuler et mettre en occlusion deux modèles dentaires numériques au format STL, maxillaire et mandibule : orientation des modèles, positionnement en classe I, recherche de l'intercuspidation sans interpénétration, simulation d'une expansion par coupe médiane, mesure des déplacements et des contacts. Elle s'adresse à l'enseignement et à la recherche en odontologie, en orthodontie et en chirurgie maxillo-faciale.
+Application d'apprentissage de la manipulation et mise en occlusion de deux modèles dentaires numériques au format STL, en particulier dans le contexte de la planification numérique pré-chirurgicale : orientation des modèles, positionnement en classe I, recherche de l'intercuspidation sans interpénétration des maillages (mesh), simulation d'une expansion par coupe médiane sagittale, mesure des déplacements et de l'intensité des points de contact. Elle s'adresse à l'enseignement et à la recherche en orthodontie et en chirurgie maxillo-faciale.
 
-> **Outil pédagogique et de recherche. Ce n'est pas un dispositif médical** : il n'est destiné ni au diagnostic, ni à la planification d'un traitement, ni à la fabrication d'un dispositif pour un patient. Voir [Avertissement et mentions légales](#avertissement-et-mentions-légales).
+> **Outil pédagogique. Ceci n'est pas un dispositif médical** : il n'est destiné ni au diagnostic, ni à la planification d'un traitement, ni à la fabrication d'un dispositif pour un patient. Voir [Avertissement et mentions légales](#avertissement-et-mentions-légales).
 
-L'application est le fichier `index.html` et fonctionne entièrement dans le navigateur, sans installation, sans compte et sans connexion. Aucun fichier ne quitte l'ordinateur car tout est calculé localement.
+L'application est le fichier `index.html` et fonctionne entièrement dans le navigateur, sans installation, sans compte et sans connexion. Aucune donnée de santé ne quitte votre ordinateur car tout est calculé localement.
 
 ## Ouvrir l'application
 
 Deux possibilités :
 
-- En ligne, à l'adresse de la page GitHub Pages du dépôt (https://acavare.github.io/occlusion-stl/).
+- En ligne, à l'adresse de la page GitHub Pages du dépôt (https://acavare.github.io/planitification-numerique/).
 - Hors ligne, en téléchargeant le fichier `index.html`, puis en l'ouvrant d'un double-clic ou par clic droit, « Ouvrir avec » : Google Chrome, Safari (version 17.5 ou plus récente), Firefox ou Edge.
 
-Les deux modèles se chargent ensemble, avec le bouton « Ouvrir les STL » ou en glissant les deux fichiers dans la fenêtre. Ils sont attribués d'après leur nom (maxillaire, upper, sup… / mandibule, lower, inf…), sinon dans l'ordre, et le bouton ⇄ les inverse. Sous la barre du haut, chaque modèle a un réglage d'opacité et une corbeille pour le retirer.
-
-Pour essayer sans fichier, ajouter `#demo` à la fin de l'adresse : deux arcades synthétiques se chargent.
+Les deux modèles peuvent se charger ensemble, avec le bouton « Ouvrir les STL » ou en glissant les deux fichiers dans la fenêtre. Ils sont attribués d'après leur nom (maxillaire, upper, sup… / mandibule, lower, inf…), sinon dans l'ordre, et le bouton ⇄ les inverse. Sous la barre du haut, chaque modèle a un réglage d'opacité et une corbeille pour le retirer.
 
 Dans la vue 3D, glisser dans le vide fait tourner la vue, le clic droit glissé la déplace et la molette zoome. Les boutons du bas donnent les vues de face, de profil droit et gauche, et les vues occlusales maxillaire et mandibulaire. Le bouton « ? » ouvre le mode d'emploi.
 
@@ -23,33 +21,9 @@ Dans la vue 3D, glisser dans le vide fait tourner la vue, le clic droit glissé 
 
 ### 1. Orienter les modèles
 
-Cette étape sert aux empreintes brutes, mal orientées. Le premier outil de la colonne de gauche demande quatre clics sur l'un des modèles : le point inter-incisif, la ligne médiane au niveau des premières molaires (raphé médian au maxillaire ; à la mandibule, le point peut être placé dans le vide), puis les cuspides mésio-vestibulaires des deux premières molaires. Le plan sagittal médian passe par les deux premiers points, et le plan occlusal, perpendiculaire, passe par les deux cuspides. Les flèches, les vues et les mesures suivent ensuite ce repère.
+Cette étape sert aux empreintes non orientées avant leur export au format stl depuis le logiciel source de la caméra optique utilisée. Le premier outil de la colonne de gauche demande quatre clics sur l'un des modèles : le point inter-incisif, la ligne médiane au niveau des premières molaires (raphé médian au maxillaire ; à la mandibule, le point peut être placé dans le vide), puis les cuspides mésio-vestibulaires des deux premières molaires. Le plan sagittal médian passe par les deux premiers points, et le plan occlusal, perpendiculaire, passe par les deux cuspides. Les flèches, les vues et les mesures suivent ensuite ce repère.
 
-### 2. Déplacer l'arcade mobile
-
-L'arcade mobile se choisit dans le panneau de droite ou d'un clic sur le moulage. Des flèches entourent le modèle : une flèche droite pour une translation, une flèche courbe pour une rotation. Leur couleur indique l'axe : rouge pour le transversal, vert pour le sagittal, bleu pour le vertical.
-
-- Glisser une flèche déplace l'arcade le long de cette seule flèche (avec Maj, cinq fois plus lentement).
-- Cliquer une flèche ouvre une barre en bas de l'écran pour choisir le pas (0,05 à 1 mm, 0,1 à 2°) et avancer avec les boutons − et +. Les flèches du clavier font de même.
-- Les rotations portent des noms cliniques : bascule frontale (roll), bascule sagittale (pitch) et rotation horizontale (yaw).
-
-Quand « Déplacement libre » est coché, les modèles peuvent se traverser. Décoché, ils se manipulent comme deux modèles en plâtre tenus en main, sans interpénétration et sans blocage : au contact, l'arcade mobile reste au contact et suit les pentes cuspidiennes ; écartée, elle se déplace librement et glisse sur l'autre arcade dès qu'elle la touche. Le bouton « Au contact » rapproche l'arcade mobile le long de la verticale jusqu'au contact exact, ou l'écarte si les modèles se chevauchent.
-
-### 3. Positionner en classe I
-
-L'outil Classe I place l'arcade mobile à partir de paires de points qui doivent être en contact : un point sur la mandibule, puis le point du maxillaire qui doit le toucher. Le préréglage commence par la cuspide disto-vestibulaire de 46 dans la fosse centrale de 16, puis 36 et 26. Les pointes canines (43, 33) dans les embrasures 12-13 et 22-23, et les points inter-incisifs, sont facultatifs. Le préréglage « Points libres » accepte jusqu'à six paires.
-
-Les deux vues occlusales présentent le côté droit du patient à gauche de l'écran, comme la vue de face, pour que les deux points d'une même paire se placent du même côté.
-
-### 4. Optimiser l'occlusion
-
-On choisit une option parmi trois, puis on clique sur « Optimiser ». Dans les trois cas, aucune interpénétration ne subsiste à la fin.
-
-- **Interpénétrations** : les positions sagittale et transversale et la rotation horizontale sont conservées. Seules la hauteur et les bascules s'ajustent, pour supprimer les pénétrations en restant au contact.
-- **Intercuspidation, glissement limité** (choix par défaut) : l'arcade mobile se ferme et glisse sur les pentes cuspidiennes jusqu'au maximum de contacts, près de la position de départ.
-- **Intercuspidation, glissement large** : même principe, avec un glissement et des rotations plus amples.
-
-### 5. Retoucher les modèles
+### 2. Retoucher les modèles
 
 - **Gomme** : frotter la zone qui déborde (bulle, artefact, socle), qui passe en rouge et disparaît au relâcher. Le diamètre va de 0,5 à 8 mm, et seules les faces visibles sont effacées.
 - **Couper en deux** : deux clics sur la ligne médiane (entre les incisives centrales, puis au niveau des premières molaires, éventuellement dans le vide), ou le plan sagittal médian défini à l'orientation. La section est refermée : chaque hémi-moulage reste un volume plein.
@@ -57,9 +31,32 @@ On choisit une option parmi trois, puis on clique sur « Optimiser ». Dans les 
 
 Chaque retouche s'annule avec Ctrl+Z.
 
+### 3. Positionner en classe I
+
+L'outil Classe I place l'arcade mobile à partir de paires de points qui doivent se correspondre : un point sur la mandibule, puis le point du maxillaire équivalent. Le préréglage commence par la cuspide centro-vestibulaire de 46 dans la fosse centrale de 16, puis 36 et 26. Les pointes canines (43, 33) dans les embrasures 12-13 et 22-23, et les points inter-incisifs, sont facultatifs. Le préréglage « Points libres » accepte jusqu'à six paires de points de repères. 
+
+Les deux vues occlusales présentent le côté droit du patient à gauche de l'écran, comme la vue de face, pour que les deux points d'une même paire se placent du même côté.
+
+### 4. Déplacer l'arcade mobile
+
+L'arcade mobile se choisit dans le panneau de droite ou d'un clic sur le moulage. Des flèches entourent le modèle : une flèche droite pour une translation, une flèche courbe pour une rotation (bascule frontale = roll ; bascule sagittale = pitch ; rotation horizontale = yaw). Leur couleur indique l'axe : rouge pour le transversal, vert pour le sagittal, bleu pour le vertical.
+
+- Glisser une flèche déplace l'arcade le long de cette seule flèche (avec Maj, cinq fois plus lentement).
+- Cliquer une flèche ouvre une barre en bas de l'écran pour choisir le pas (0,05 à 1 mm, 0,1 à 2°) et avancer avec les boutons − et +. Les flèches du clavier font de même.
+
+Quand « Déplacement libre » est coché, les maillages des empreintes peuvent se traverser (interpénétration). Décoché, ils se manipulent comme deux modèles en plâtre tenus en main, sans interpénétration et sans blocage : l'arcade mobile reste au contact et suit les pentes cuspidiennes. Le bouton « Au contact » rapproche l'arcade mobile le long de la verticale jusqu'au contact exact, ou l'écarte si les modèles se chevauchent.
+
+### 5. Optimiser l'occlusion
+
+On choisit une option parmi trois, puis on clique sur « Optimiser ». Dans les trois cas, aucune interpénétration ne subsiste à la fin.
+
+- **Interpénétrations** : les positions sagittale et transversale et la rotation horizontale sont conservées. Seules la hauteur et les bascules s'ajustent, pour supprimer les pénétrations en restant au contact.
+- **Intercuspidation, glissement limité** (choix par défaut) : l'arcade mobile se ferme et glisse sur les pentes cuspidiennes jusqu'au maximum de contacts, près de la position de départ. Le calcul s'arrête si l'arcade s'éloigne de plus de 3 mm ou de 5°, avec un maximum de 150 itérations pour la fermeture puis 100 pour la finition.
+- **Intercuspidation, glissement large** : même principe, avec un glissement et des rotations plus amples permis. Le calcul s'arrête au-delà de 6 mm ou de 9°.
+
 ### 6. Mesurer
 
-- Carte colorée des distances entre les arcades, de 0 à 3 mm, avec les pénétrations en bordeaux.
+- Carte colorimétrique des distances entre les arcades, de 0 à 3 mm, avec les pénétrations en bordeaux.
 - Pénétration maximale, surface de contact (moins de 0,1 mm) et surface de chevauchement.
 - Déplacement de l'arcade mobile depuis la position de départ : translations transversale, sagittale et verticale en millimètres, bascules et rotation en degrés.
 - Grille millimétrée (carreaux de 1 mm, traits forts tous les 5 mm) dans le plan anatomique face à l'écran, centrée sur le point inter-incisif, pour chiffrer un décalage.
@@ -83,14 +80,6 @@ Chaque retouche s'annule avec Ctrl+Z.
 | Maj | Pas cinq fois plus fin |
 | ? | Mode d'emploi |
 
-## Méthode
-
-- **Contact le long de la verticale.** Chaque surface est projetée sur le plan occlusal (grille de 0,05 mm). On obtient pour chaque sommet l'écart vertical à l'autre arcade, donc la translation exacte qui amène au contact. Une pointe isolée de moins de 0,1 mm² (écharde de maillage) n'est pas prise en compte.
-- **Glissement au contact.** Après chaque petit mouvement, l'arcade mobile est remontée ou redescendue le long de la verticale, juste au contact (jeu de 0,005 mm). Pendant le geste, seuls les sommets proches du contact sont suivis ; en fin de geste, tous les sommets des deux arcades sont contrôlés.
-- **Optimisation.** Mise au contact, puis mise en place rigide sous une force de fermeture (moindres carrés de Gauss-Newton amortis, degrés de liberté et amplitude selon l'option), finition à pleine résolution et contact exact final.
-- **Distances.** Distances signées entre les deux surfaces calculées avec un arbre de volumes englobants (three-mesh-bvh).
-- **Classe I.** Moindres carrés pondérés par axe anatomique sur les paires de points, puis contact exact le long de la verticale.
-- **Coupe.** Découpe exacte des triangles par le plan, contours de section refermés ; l'écartement combine une translation perpendiculaire au plan et une rotation autour d'un axe vertical (pivot incisif ou molaire).
 
 ## Précision et limites
 
@@ -99,16 +88,6 @@ Chaque retouche s'annule avec Ctrl+Z.
 - Les modèles sont rigides. Ni les mouvements mandibulaires (propulsion, diductions), ni les articulations temporo-mandibulaires, ni la mobilité dentaire ne sont simulés.
 - Aucune validation clinique n'a été réalisée.
 
-## Modifier l'application
-
-- `index.html` : l'application complète, en un seul fichier (code, three.js 0.170.0, three-mesh-bvh 0.8.3 et polices intégrés).
-- `src/` : les sources. `index.html` (interface), `app.js` (scène 3D et outils), `ui.js` (infobulles, mode d'emploi, mentions légales), `handles.js` (flèches), `occlusion.js` (calculs de contact et d'optimisation), `edit.js` (gomme, coupe, écartement), `demo.js` (arcades synthétiques). Cette version charge three.js et three-mesh-bvh depuis jsDelivr et les polices depuis Google Fonts. Elle s'ouvre par un serveur local, par exemple `python3 -m http.server` lancé dans `src/`, puis http://localhost:8000.
-- `tools/build-standalone.mjs` reconstruit `index.html` à partir de `src/` :
-
-```
-npm i esbuild three@0.170.0 three-mesh-bvh@0.8.3
-node tools/build-standalone.mjs
-```
 
 ## Avertissement et mentions légales
 
@@ -116,13 +95,13 @@ node tools/build-standalone.mjs
 - **Pas d'usage commercial.** L'application est gratuite. Elle ne peut être ni vendue, ni louée, ni intégrée à un produit ou à un service payant. Toute utilisation commerciale demande l'accord écrit préalable de l'auteur.
 - **Responsabilité.** L'application est fournie « en l'état », sans aucune garantie. Dans les limites permises par la loi, l'auteur ne peut être tenu responsable des conséquences de son utilisation. L'utilisateur est seul responsable de l'usage qu'il en fait et du respect des règles qui s'y appliquent, notamment pour les données de santé qu'il traite sur son ordinateur.
 - **Données.** Les fichiers chargés sont lus et traités dans le navigateur et ne quittent jamais l'ordinateur. L'application ne collecte aucune donnée, n'utilise aucun cookie et ne demande aucun compte.
-- **Développée avec Claude.** Le code et la documentation ont été écrits avec l'assistance de Claude, l'assistant d'intelligence artificielle d'Anthropic, à partir des demandes et des essais de l'auteur. Claude est une marque d'Anthropic ; cette application n'est ni éditée ni approuvée par Anthropic.
+- **Développée avec Claude.** Le code et la documentation ont été écrits avec l'assistance de Claude, modèle Opus 5.5. Claude est une marque d'Anthropic, cette application n'est ni éditée ni approuvée par Anthropic.
 
 Ces mentions figurent aussi dans l'application, par le lien « Mentions légales » de l'écran d'accueil et du mode d'emploi.
 
 ## Auteur et licence
 
-© 2026 Dr Anaïs Cavaré. Application développée avec l'assistance de Claude (Anthropic).
+© 2026 Dr Anaïs Cavaré. Application développée avec l'assistance de Claude (Anthropic), modèle Opus 5.5.
 
 Diffusée sous licence [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr) : usage libre et gratuit, avec mention de l'auteur. L'utilisation commerciale est interdite, et toute version modifiée doit être diffusée sous la même licence. Le texte complet de la licence figure dans le fichier `LICENSE`.
 
